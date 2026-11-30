@@ -32,4 +32,11 @@ class PriceCalculatorTest {
 
         assertEquals(new BigDecimal("17.95"), priceCalculator.calculateTotal(cart, new Discount(10)));
     }
+
+    @Test
+    void roundsLessThanHalfACentOfTheDiscountDown() {
+        Cart cart = new Cart(List.of(new CartLine("book", new BigDecimal("9.94"), 1)));
+
+        assertEquals(new BigDecimal("8.95"), priceCalculator.calculateTotal(cart, new Discount(10)));
+    }
 }
